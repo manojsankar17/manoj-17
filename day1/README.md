@@ -402,7 +402,90 @@ else:
 
 ---
 
-## 7. How to Run the Python Programs
+
+---
+
+## 7. Running an LLM Locally with Ollama (Ubuntu Linux)
+
+In addition to using Groq's cloud-hosted models, I installed **Ollama** and ran the `llama3.2:1b` model locally on my Ubuntu laptop. This practical introduced local model execution and the difference between cloud-based and local inference.
+
+### Install Ollama
+
+Ollama was installed on Ubuntu using the official installation script:
+
+```bash
+curl -fsSL https://ollama.com/install.sh | sh
+```
+
+This command downloads and runs Ollama's Linux installer. An internet connection is required for installation and for downloading model files.
+
+### Verify the installation
+
+Check the installed Ollama version:
+
+```bash
+ollama --version
+```
+
+**Version recorded during this exercise:** `0.40.21`
+
+### Download the local model
+
+Download the lightweight `llama3.2:1b` model:
+
+```bash
+ollama pull llama3.2:1b
+```
+
+Ollama downloads the model files to the laptop. The model needs to be downloaded before it can be run for the first time.
+
+### Run the model locally
+
+Start an interactive chat session:
+
+```bash
+ollama run llama3.2:1b
+```
+
+After the model loads, enter a prompt in the Ollama chat interface. For example:
+
+```text
+Explain what an API is in simple words.
+```
+
+You can enter other prompts in the same session. To leave the interactive session, use:
+
+```/bye
+```
+
+### Useful Ollama commands
+
+| Command | Purpose |
+|---|---|
+| `ollama --version` | Display the installed Ollama version |
+| `ollama list` | List models downloaded on the laptop |
+| `ollama pull llama3.2:1b` | Download the model |
+| `ollama run llama3.2:1b` | Start an interactive session with the model |
+| `ollama ps` | Show models currently loaded in memory |
+
+### Cloud API model vs. local model
+
+| Cloud API (Groq) | Local model (Ollama) |
+|---|---|
+| The prompt is sent to a hosted service over the internet. | The model runs on the local computer after it has been downloaded. |
+| Requires network access for API requests. | Internet is needed to install Ollama and download models; a downloaded model can then run locally. |
+| Uses a provider-hosted model and infrastructure. | Uses the laptop's available hardware and memory. |
+| API access may depend on provider limits and credentials. | No Groq API key is needed to run the downloaded model locally. |
+
+### Practical observations and evidence
+
+- Ollama was installed on Ubuntu.
+- The installed version was recorded as `0.40.21`.
+- The `llama3.2:1b` model download completed successfully.
+- The model was started locally with `ollama run llama3.2:1b`.
+
+
+## 8. How to Run the Python Programs
 
 Navigate to the main project directory:
 
@@ -444,7 +527,7 @@ Run one command at a time.
 
 ---
 
-## 8. Troubleshooting
+## 9. Troubleshooting
 
 | Problem | What to check |
 |---|---|
@@ -460,7 +543,7 @@ Run one command at a time.
 
 ---
 
-## 9. Learning Outcomes
+## 10. Learning Outcomes
 
 After completing Day 1, I learned how to:
 
@@ -476,16 +559,21 @@ After completing Day 1, I learned how to:
 - Use API authentication headers.
 - Handle JSON requests and responses.
 - Inspect HTTP status codes and API errors.
+- Install and verify Ollama on Ubuntu Linux.
+- Download and run a local model with Ollama.
+- Compare cloud API-based inference with local model execution.
 
 ---
 
-## 10. Tools and Technologies
+## 11. Tools and Technologies
 
 | Tool / Technology | Usage |
 |---|---|
 | Python | Programming language |
 | Ubuntu Linux | Development environment |
 | Groq API | Hosted AI inference |
+| Ollama | Local model runtime |
+| Llama 3.2 1B | Local model used for the Ollama practical |
 | LLM Python library | LLM integration |
 | llm-groq | Groq plugin |
 | Requests | HTTP communication |
@@ -497,9 +585,9 @@ After completing Day 1, I learned how to:
 
 **Training:** Python AI Training  
 **Day:** 01  
-**Focus:** Python Fundamentals + Groq API + LLM Basics  
+**Focus:** Python Fundamentals + Groq API + LLM Basics + Local Model Execution with Ollama  
 **Environment:** Ubuntu Linux + Python Virtual Environment  
-**Practical exercises:** First LLM Program, Independent Message Calls, Multi-turn AI Chat, and Direct REST API Request.
+**Practical exercises:** First LLM Program, Independent Message Calls, Multi-turn AI Chat, Direct REST API Request, and Local Model Execution with Ollama.
 
 **Next Goal:** Explore model foundations, prompting techniques, zero-shot and few-shot prompting, model training concepts, and JSON-based prompt outputs.
 
